@@ -1,0 +1,35 @@
+<!--
+  Merge these permissions and <queries> into your Android APK project's
+  app/src/main/AndroidManifest.xml when packaging MCPack Importer.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 9 - 10 (API 28 - 29): Legacy external storage (games/com.mojang/) -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <!--
+      Optional for Android 11+ (API 30+) if your distribution allows All Files Access.
+      Note: For Google Play builds, prefer Storage Access Framework (SAF) instead of
+      MANAGE_EXTERNAL_STORAGE.
+    -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <!-- Allow detecting installed Minecraft Bedrock Edition on Android 11+ -->
+    <queries>
+        <package android:name="com.mojang.minecraftpe" />
+    </queries>
+
+    <application
+        android:requestLegacyExternalStorage="true">
+        <!--
+          requestLegacyExternalStorage="true" keeps direct games/com.mojang/ access
+          working safely on Android 10 (API 29). Android 11+ uses SAF DocumentFile
+          or MANAGE_EXTERNAL_STORAGE.
+        -->
+    </application>
+</manifest>

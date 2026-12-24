@@ -1,0 +1,6 @@
+{
+  "name": "MCPack Importer",
+  "description": "Ứng dụng quét bộ nhớ thiết bị, kiểm tra, sửa lỗi và nhập file .mcpack vào Minecraft Bedrock trên Android 9 trở lên.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
